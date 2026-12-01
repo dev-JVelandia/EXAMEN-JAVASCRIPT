@@ -24,11 +24,11 @@ class AcExamManager extends HTMLElement {
             
             <h2 id="exam-form-title">Aignatura del examen</h2>
             <div class="grid-form>
-              <div class="field"><label for="e-codigo-asign">Código de la asignatura</label><input id="e-codigo-asing" name="codigo_asing" required></div>
-              <div class="field"><label for="e-titulo-asign">Nombre de la asignatura</label><input id="e-titulo-asing" name="titulo_asing" required></div>
-              <div class="field"><label for="e-desc-asing">Descripción de la asignatura</label><textarea id="e-desc-asing" name="descripcion_asing" rows="3"></textarea></div>
-              <div class="field"><label for="e-creditos">Creditos</label><input id="e-creditos" name="creidtos" type="number" min="1" max="4" required></div>
-            </div
+              <div class="field"><label for="e-codigo_asign">Código de la asignatura</label><input id="e-codigo_asign" name="codigo_asing" required></div>
+              <div class="field"><label for="e-titulo_asign">Nombre de la asignatura</label><input id="e-titulo_asign" name="titulo_asing" required></div>
+              <div class="field"><label for="e-desc_asing">Descripción de la asignatura</label><textarea id="e-desc_asing" name="descripcion_asing" rows="3"></textarea></div>
+              <div class="field"><label for="e-creditos">Creditos</label><input id="e-creditos" name="creditos" type="number" min="1" max="4" required></div>
+            </div>
 
             
 
@@ -167,7 +167,9 @@ class AcExamManager extends HTMLElement {
     toast(this.editing ? 'Examen actualizado' : 'Examen creado');
     this.reset();
     this.refresh();
+    console.log(exams);
   }
+      
 
   edit(codigo) {
     const x = db.exams.get(codigo);
