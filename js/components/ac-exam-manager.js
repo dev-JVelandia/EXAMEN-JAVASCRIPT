@@ -18,8 +18,19 @@ class AcExamManager extends HTMLElement {
               <div class="field"><label for="e-titulo">Título</label><input id="e-titulo" name="titulo" required></div>
               <div class="field"><label for="e-tiempo">Tiempo (minutos)</label><input id="e-tiempo" name="tiempo" type="number" min="1" max="600" required></div>
               <div class="field"><label for="e-aprob">Porcentaje de aprobación</label><input id="e-aprob" name="aprobacion" type="number" min="1" max="100" required></div>
+              
             </div>
             <div class="field"><label for="e-desc">Descripción del examen</label><textarea id="e-desc" name="descripcion" rows="3"></textarea></div>
+            
+            <h2 id="exam-form-title">Aignatura del examen</h2>
+            <div class="grid-form>
+              <div class="field"><label for="e-codigo-asign">Código de la asignatura</label><input id="e-codigo-asing" name="codigo_asing" required></div>
+              <div class="field"><label for="e-titulo-asign">Nombre de la asignatura</label><input id="e-titulo-asing" name="titulo_asing" required></div>
+              <div class="field"><label for="e-desc-asing">Descripción de la asignatura</label><textarea id="e-desc-asing" name="descripcion_asing" rows="3"></textarea></div>
+              <div class="field"><label for="e-creditos">Creditos</label><input id="e-creditos" name="creidtos" type="number" min="1" max="4" required></div>
+            </div
+
+            
 
             <h3>Preguntas</h3>
             <div class="questions"></div>
@@ -62,7 +73,7 @@ class AcExamManager extends HTMLElement {
     const exams = db.exams.all();
     this.querySelector('tbody').innerHTML = exams.length
       ? exams.map((x) => `
-        <tr><td>${esc(x.codigo)}</td><td>${esc(x.titulo)}</td><td>${x.tiempo} min</td><td>${x.aprobacion}%</td><td>${x.preguntas.length}</td>
+        <tr><td>${esc(x.codigo)}</td><td>${esc(x.titulo)}</td><td>${x.tiempo} min</td><td>${x.aprobacion}%</td><td>${esc(x.codigo_asing)}</td><td>${esc(x.titulo_asing)}</td><td>${x.creditos}</td><td>${x.preguntas.length}</td>
         <td class="row-actions">
           <button class="btn btn-ghost btn-sm" data-action="edit" data-id="${esc(x.codigo)}" aria-label="Editar ${esc(x.titulo)}">Editar</button>
           <button class="btn btn-danger btn-sm" data-action="delete" data-id="${esc(x.codigo)}" aria-label="Eliminar ${esc(x.titulo)}">Eliminar</button>
@@ -131,8 +142,9 @@ class AcExamManager extends HTMLElement {
   save() {
     const d = Object.fromEntries(new FormData(this.form));
     const exam = {
-      codigo: d.codigo.trim(), titulo: d.titulo.trim(), tiempo: Number(d.tiempo), aprobacion: Number(d.aprobacion),
+      codigo: d.codigo.trim(), titulo: d.titulo.trim(), tiempo: Number(d.tiempo), aprobacion: Number(d.aprobacion), codigo_asing: d.codigo_asing.trim(), titulo_asing: d.titulo.trim(), creditos: Number(d.creditos),
       descripcion: d.descripcion.trim(),
+      descripcion_asing: d.descripcion_asing.trim(),
       preguntas: this.draft.map((q) => ({
         id: q.id, texto: q.texto.trim(),
         respuestas: q.respuestas.map((a) => ({ id: a.id, texto: a.texto.trim(), correcta: a.correcta })),
@@ -163,7 +175,7 @@ class AcExamManager extends HTMLElement {
     this.editing = codigo;
     const f = this.form.elements;
     f.codigo.value = x.codigo; f.codigo.readOnly = true;
-    f.titulo.value = x.titulo; f.tiempo.value = x.tiempo; f.aprobacion.value = x.aprobacion; f.descripcion.value = x.descripcion;
+    f.titulo.value = x.titulo; f.tiempo.value = x.tiempo; f.aprobacion.value = x.aprobacion;f.titulo_asing.value = x.titulo_asing;f.descripcion_asing.value = x.descripcion_asing;f.creditos.value = x.creditos ;f.descripcion.value = x.descripcion;
     this.draft = structuredClone(x.preguntas);
     this.renderQuestions();
     this.querySelector('#exam-form-title').textContent = 'Editar examen';
